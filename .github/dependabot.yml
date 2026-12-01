@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # Frontend (React + Vite)
+  - package-ecosystem: "npm"
+    directory: "/fronted"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # Backend (Spring Boot / Maven)
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      maven-minor-patch:
+        update-types: ["minor", "patch"]
