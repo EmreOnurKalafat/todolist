@@ -1,37 +1,76 @@
-# Tech_Career_TodoApp
- Tech Career Full Stack Web Developer BootCamp Final Task
+# Tech Career Todo App
 
+Final project for the Techcareer Full Stack Web Developer Bootcamp (2023).
 
- #Proje Tanıtımı
- Bootcamp için yapıldı, Java Spring boot backend, React frontend ve Mysql veritabanından yararlanıldı. Projenin amacı full stack web development.
- Proje Todolist app. Kullanıcının yapılacaklar listesini tutmasına listeyi güncellemesine eklemesine olanak sağlar.
+## About
 
- #Fronted
- React js kullanıldı, css kütüphanesi olarak bootsrap5'den yararlanıldı.
- 
-![GitHub Images](./img/frontend.png)
+A todo list app built for the bootcamp. The goal was to practise full stack web development.
+A user can keep a todo list, add new todos, mark them as done and delete them.
 
- Frontend Ayaklandırmak için 
- 1-NodeJs yüklemelisiniz ve Npm yüklemelisiniz.
- 2-cd frontend
- 3-npm install
- 4-npm- start
+- **Backend:** Java 17, Spring Boot 3, Spring Data JPA, Spring Security, MySQL
+- **Frontend:** React (Vite), Axios, Bootstrap 5
 
+## Frontend
 
- #Backend
- Spring boot, Java SE 17 ve Mysql. Spring boot proje bağımlılıkları pom.xml mevcuttur.
- 
-![GitHub Images](./img/backend.png)
+The frontend is in the `fronted` folder.
 
-  Mysql bağlantıları için terminal açıp create database todolist yazın.
+![Frontend](./img/frontend.png)
 
-API Sorguları
-1- Post /users :Kullanıcı ekler
-2- Post /users/{userId}/todos :Kullanıcı id sine göre yapılcak ekler
-3- Post /users/todos/{todoId} :Yapılacakları günceller yapılıp yapılmadığını kontrol eder
-4- Get /users/{userId} :Kullanıcı id sine verileri çeker.
-5- Delete /users/{userId} :Kullanıcı id sine göre veritabanından kullanıcıyı kaldırır
-6- Delete /users/{userId}/todos/{todoId} :Kullanıcı id ve yapılacak id ye göre yapılacakları siler
+Requirements: Node.js and npm.
 
+```bash
+cd fronted
+npm install
+npm run dev
+```
 
-Not:Projeyi 4 saatte hazırlamaya çalıştım saat 18:30 iş çıkışından itibaren devam ettim yetiştiremediğim için kullanıcı girişi yapamadım bundan dolayı kullanıcı kendi veritabanımdaki olan kullanıcıdan gelmektedir. Geri kalan frontend ve backend bağlantılarını oluşturamadım yetiştiremediğim için üzgünüm. Bootcamp başlangıcında freelancer olarak çalışıyordum fakat son haftalar bir yazılım firmasından işe bağlamamdan dolayı projeyi yetiştiremedim.
+Vite prints the local URL (by default http://localhost:5173).
+
+## Backend
+
+Spring Boot project. All dependencies are in `pom.xml`.
+
+![Backend](./img/backend.png)
+
+Requirements: Java 17 and a local MySQL server.
+
+1. Create the database in MySQL:
+
+   ```sql
+   CREATE DATABASE todolist;
+   ```
+
+2. Set the passwords as environment variables. They are not stored in the repository.
+
+   | Variable       | Used for                                                    |
+   |----------------|-------------------------------------------------------------|
+   | `DB_PASSWORD`  | Password of the MySQL user `root` (`spring.datasource.password`) |
+   | `APP_PASSWORD` | Password of the Spring Security user `super` (`spring.security.user.password`) |
+
+   ```bash
+   export DB_PASSWORD=your-mysql-password
+   export APP_PASSWORD=choose-a-password
+   ```
+
+   If `APP_PASSWORD` is not set, Spring Security generates a password and prints it in the log at startup.
+
+3. Start the backend from the project root:
+
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+
+The API runs on http://localhost:4444. Requests need HTTP Basic auth with the user `super`.
+
+## API endpoints
+
+| Method | Path                               | Description                                 |
+|--------|------------------------------------|---------------------------------------------|
+| POST   | `/users`                           | Add a user                                  |
+| POST   | `/users/{userId}/todos`            | Add a todo for a user                       |
+| POST   | `/users/todos/{todoId}`            | Toggle a todo between done and not done     |
+| GET    | `/users/{userId}`                  | Get a user and their data                   |
+| DELETE | `/users/{userId}`                  | Delete a user                               |
+| DELETE | `/users/{userId}/todos/{todoId}`   | Delete a todo of a user                     |
+
+**Status:** unfinished bootcamp project (Techcareer Full Stack Web Developer Bootcamp, 2023). User login is not implemented and the frontend is only partly connected to the API.
